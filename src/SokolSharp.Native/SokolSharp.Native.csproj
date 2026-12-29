@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- dotnet pack -->
+    <PackageId>SokolSharp.Native</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>SokolSharp</Authors>
+    <Description>Low-level AOT &amp; WebAssembly compatible bindings for Sokol and Dear ImGui.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pack .targets in buildTransitive/ for auto linking with WASM -->
+    <None Include="buildTransitive\SokolSharp.Native.targets" Pack="true" PackagePath="buildTransitive\" />
+  </ItemGroup>  
+  
+</Project>

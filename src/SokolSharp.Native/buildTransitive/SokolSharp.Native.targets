@@ -1,0 +1,12 @@
+<Project>
+  <!-- Автоматическая линковка статической библиотеки и флагов Emscripten под browser-wasm -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'browser-wasm'">
+    <NativeFileReference Include="$(MSBuildThisFileDirectory)..\runtimes\browser-wasm\native\libsokol.a" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'browser-wasm'">
+    <WasmBuildNative>true</WasmBuildNative>
+    <EmccFlags>$(EmccFlags) -s USE_WEBGL2=1 -s FULL_ES3 -s EXPORT_ALL=1</EmccFlags>
+    <EmccExtraLDFlags>$(EmccExtraLDFlags) -s EXPORTED_RUNTIME_METHODS=['runtimeKeepalivePush','runtimeKeepalivePop']</EmccExtraLDFlags>
+  </PropertyGroup>
+</Project>
